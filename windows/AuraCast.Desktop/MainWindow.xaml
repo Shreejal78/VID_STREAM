@@ -1,0 +1,192 @@
+<Window x:Class="AuraCast.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AuraCast — Android Screen &amp; Audio Suite"
+        Width="1280" Height="820" MinWidth="960" MinHeight="640"
+        Background="{DynamicResource BgPrimaryBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}"
+        Topmost="{Binding AlwaysOnTop}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Left Navigation Rail -->
+        <Border Grid.Column="0" Background="{DynamicResource BgSurfaceBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,1,0" Padding="14">
+            <DockPanel LastChildFill="True">
+                <StackPanel DockPanel.Dock="Top" Margin="4,8,4,20">
+                    <TextBlock Text="AURACAST" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource AccentCyanBrush}" />
+                    <TextBlock Text="Windows Receiver Suite" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" />
+                </StackPanel>
+
+                <Border DockPanel.Dock="Bottom" Background="{DynamicResource BgCardBrush}" CornerRadius="10" Padding="10" Margin="0,12,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Status" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        <TextBlock Text="{Binding StatusText}" TextWrapping="Wrap" FontSize="12" FontWeight="SemiBold" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <StackPanel>
+                    <Button Content="Home" Click="NavHome_Click" Margin="0,2" Padding="12,10" HorizontalContentAlignment="Left" Background="Transparent" Foreground="{DynamicResource TextPrimaryBrush}" BorderThickness="0" />
+                    <Button Content="Connect Device" Click="NavConnect_Click" Margin="0,2" Padding="12,10" HorizontalContentAlignment="Left" Background="Transparent" Foreground="{DynamicResource TextPrimaryBrush}" BorderThickness="0" />
+                    <Button Content="Live Mirroring" Click="NavLive_Click" Margin="0,2" Padding="12,10" HorizontalContentAlignment="Left" Background="Transparent" Foreground="{DynamicResource TextPrimaryBrush}" BorderThickness="0" />
+                    <Button Content="Device Manager" Click="NavDevices_Click" Margin="0,2" Padding="12,10" HorizontalContentAlignment="Left" Background="Transparent" Foreground="{DynamicResource TextPrimaryBrush}" BorderThickness="0" />
+                    <Button Content="Recording Library" Click="NavRecordings_Click" Margin="0,2" Padding="12,10" HorizontalContentAlignment="Left" Background="Transparent" Foreground="{DynamicResource TextPrimaryBrush}" BorderThickness="0" />
+                    <Button Content="Settings" Click="NavSettings_Click" Margin="0,2" Padding="12,10" HorizontalContentAlignment="Left" Background="Transparent" Foreground="{DynamicResource TextPrimaryBrush}" BorderThickness="0" />
+                    <Button Content="Diagnostics" Click="NavDiagnostics_Click" Margin="0,2" Padding="12,10" HorizontalContentAlignment="Left" Background="Transparent" Foreground="{DynamicResource TextPrimaryBrush}" BorderThickness="0" />
+                    <Button Content="About" Click="NavAbout_Click" Margin="0,2" Padding="12,10" HorizontalContentAlignment="Left" Background="Transparent" Foreground="{DynamicResource TextPrimaryBrush}" BorderThickness="0" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Main Workspace Content -->
+        <Grid Grid.Column="1" Margin="24">
+            <!-- 1. Home Dashboard -->
+            <ScrollViewer x:Name="PageHome" Visibility="Visible">
+                <StackPanel>
+                    <TextBlock Text="Welcome to AuraCast" FontSize="26" FontWeight="SemiBold" />
+                    <TextBlock Text="Low-latency local Android screen mirroring, playback audio, and authorized remote control." Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,20" />
+                    <UniformGrid Columns="2" Margin="0,0,0,16">
+                        <Border Background="{DynamicResource BgCardBrush}" CornerRadius="14" Padding="18" Margin="0,0,8,0">
+                            <StackPanel>
+                                <TextBlock Text="Wi-Fi Wireless Mode" FontSize="16" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding PairingHostIp, StringFormat='Listening on {0}:48290'}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,6,0,12" />
+                                <Button Content="Open QR Pairing" Click="NavConnect_Click" Padding="14,8" Background="{DynamicResource AccentCyanBrush}" Foreground="#070B14" FontWeight="SemiBold" />
+                            </StackPanel>
+                        </Border>
+                        <Border Background="{DynamicResource BgCardBrush}" CornerRadius="14" Padding="18" Margin="8,0,0,0">
+                            <StackPanel>
+                                <TextBlock Text="Wired USB Mode" FontSize="16" FontWeight="SemiBold" />
+                                <TextBlock Text="Zero-congestion ADB tunnel over USB cable." Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,6,0,12" />
+                                <Button Content="Scan USB Devices" Click="RefreshUsb_Click" Padding="14,8" Background="{DynamicResource BgCardElevatedBrush}" Foreground="{DynamicResource TextPrimaryBrush}" />
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- 2. Connect Device -->
+            <ScrollViewer x:Name="PageConnect" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="Connect Android Smartphone" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,16" />
+                    <Border Background="{DynamicResource BgCardBrush}" CornerRadius="14" Padding="20" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="Scan QR Code from AuraCast Android" FontSize="16" FontWeight="SemiBold" />
+                            <Image Source="{Binding PairingQrImage}" Width="210" Height="210" Margin="0,12" HorizontalAlignment="Left" />
+                            <TextBlock Text="{Binding PairingPin, StringFormat='Manual Pairing PIN: {0}'}" FontSize="15" Foreground="{DynamicResource AccentCyanBrush}" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding PairingHostIp, StringFormat='Local IP: {0}:48290'}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </Border>
+                    <Border Background="{DynamicResource BgCardBrush}" CornerRadius="14" Padding="20">
+                        <StackPanel>
+                            <TextBlock Text="USB ADB Devices" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8" />
+                            <Button Content="Refresh USB Devices" Click="RefreshUsb_Click" Width="180" HorizontalAlignment="Left" Margin="0,0,0,10" />
+                            <ListBox ItemsSource="{Binding AdbDevices}" Background="Transparent" BorderThickness="0">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4">
+                                            <TextBlock Text="{Binding Model}" FontWeight="SemiBold" Width="180" />
+                                            <TextBlock Text="{Binding Serial}" Width="180" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                            <Button Content="Connect USB" Click="ConnectUsbItem_Click" Tag="{Binding}" Padding="10,4" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- 3. Live Mirroring Workspace -->
+            <DockPanel x:Name="PageLive" Visibility="Collapsed">
+                <Border DockPanel.Dock="Top" Background="{DynamicResource BgCardBrush}" CornerRadius="12" Padding="12" Margin="0,0,0,12">
+                    <WrapPanel VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Telemetry.Width, StringFormat='{}{0}x'}" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding Telemetry.Height}" FontWeight="SemiBold" Margin="0,0,14,0" />
+                        <TextBlock Text="{Binding Telemetry.MeasuredFps, StringFormat='{}{0} FPS'}" Foreground="{DynamicResource AccentCyanBrush}" Margin="0,0,14,0" />
+                        <TextBlock Text="{Binding Telemetry.BitrateKbps, StringFormat='{}{0} kbps'}" Margin="0,0,14,0" />
+                        <TextBlock Text="{Binding Telemetry.RttMs, StringFormat='RTT {0} ms'}" Margin="0,0,14,0" />
+                        <TextBlock Text="{Binding AudioState, StringFormat='Audio: {0}'}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,16,0" />
+                        <Button Content="Screenshot" Click="Screenshot_Click" Margin="0,0,8,0" Padding="10,4" />
+                        <Button Content="Mute/Unmute" Click="ToggleMute_Click" Margin="0,0,8,0" Padding="10,4" />
+                        <CheckBox Content="Always on Top" IsChecked="{Binding AlwaysOnTop}" Margin="6,0" VerticalAlignment="Center" />
+                    </WrapPanel>
+                </Border>
+                <Border DockPanel.Dock="Bottom" Background="{DynamicResource BgCardBrush}" CornerRadius="12" Padding="10" Margin="0,12,0,0">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Button Content="Back" Click="NavPhoneBack_Click" Padding="14,6" Margin="4,0" />
+                        <Button Content="Home" Click="NavPhoneHome_Click" Padding="14,6" Margin="4,0" />
+                        <Button Content="Recents" Click="NavPhoneRecents_Click" Padding="14,6" Margin="4,0" />
+                        <Slider Minimum="0" Maximum="1" Value="{Binding Volume}" Width="120" VerticalAlignment="Center" Margin="16,0,6,0" />
+                        <TextBlock Text="Volume" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                    </StackPanel>
+                </Border>
+                <Border Background="#03060C" CornerRadius="14" Padding="8">
+                    <Image x:Name="LiveVideoImage"
+                           Source="{Binding VideoFrameBitmap}"
+                           Stretch="Uniform"
+                           MouseLeftButtonDown="Viewer_MouseDown"
+                           MouseLeftButtonUp="Viewer_MouseUp"
+                           MouseWheel="Viewer_MouseWheel" />
+                </Border>
+            </DockPanel>
+
+            <!-- 4. Device Manager -->
+            <StackPanel x:Name="PageDevices" Visibility="Collapsed">
+                <TextBlock Text="Device Manager" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,12" />
+                <ListBox ItemsSource="{Binding PairedPhones}" Background="{DynamicResource BgCardBrush}" Padding="10">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" Margin="0,6">
+                                <TextBlock Text="{Binding DeviceName}" FontWeight="SemiBold" Width="200" />
+                                <TextBlock Text="{Binding LastIp}" Width="160" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                <Button Content="Forget" Click="ForgetPhone_Click" Tag="{Binding DeviceId}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </StackPanel>
+
+            <!-- 5. Recording Library -->
+            <StackPanel x:Name="PageRecordings" Visibility="Collapsed">
+                <TextBlock Text="Screenshots &amp; Recordings" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,12" />
+                <ListBox ItemsSource="{Binding Recordings}" Background="{DynamicResource BgCardBrush}" Padding="10">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" Margin="0,4">
+                                <TextBlock Text="{Binding FileName}" Width="260" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding Kind}" Width="100" Foreground="{DynamicResource AccentCyanBrush}" />
+                                <TextBlock Text="{Binding FullPath}" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </StackPanel>
+
+            <!-- 6. Settings -->
+            <StackPanel x:Name="PageSettings" Visibility="Collapsed">
+                <TextBlock Text="Settings" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,16" />
+                <CheckBox Content="Local-Network-Only ICE (no external STUN)" IsChecked="{Binding LocalNetworkOnly}" Margin="0,6" />
+                <CheckBox Content="Allow Clipboard Sync to Phone" IsChecked="{Binding ClipboardConsent}" Margin="0,6" />
+                <TextBlock Text="Windows Audio Output Device" Margin="0,14,0,4" />
+                <ComboBox ItemsSource="{Binding AudioDevices}" DisplayMemberPath="FriendlyName" SelectedValuePath="Id" SelectedValue="{Binding SelectedAudioDeviceId}" Width="380" HorizontalAlignment="Left" />
+                <Button Content="Switch Light / Dark Theme" Click="ToggleTheme_Click" Width="220" HorizontalAlignment="Left" Margin="0,16,0,0" Padding="12,8" />
+                <Button Content="Reset Application Data" Click="ResetApp_Click" Width="220" HorizontalAlignment="Left" Margin="0,10,0,0" Padding="12,8" />
+            </StackPanel>
+
+            <!-- 7. Diagnostics -->
+            <DockPanel x:Name="PageDiagnostics" Visibility="Collapsed">
+                <TextBlock DockPanel.Dock="Top" Text="Connection Diagnostics &amp; Logs" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,12" />
+                <ListBox ItemsSource="{Binding DiagnosticLogs}" Background="{DynamicResource BgCardBrush}" Foreground="{DynamicResource TextSecondaryBrush}" />
+            </DockPanel>
+
+            <!-- 8. About -->
+            <StackPanel x:Name="PageAbout" Visibility="Collapsed">
+                <TextBlock Text="About AuraCast" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,10" />
+                <TextBlock Text="Version 1.0.0 — Local Android-to-Windows Mirroring, Audio &amp; Remote Control Suite." Margin="0,0,0,8" />
+                <TextBlock Text="Media: WebRTC (H.264/VP8 + Opus via DTLS-SRTP). Signaling: HMAC-SHA256 authenticated local WebSocket." Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

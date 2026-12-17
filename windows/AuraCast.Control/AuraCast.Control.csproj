@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AuraCast.Models\AuraCast.Models.csproj" />
+    <ProjectReference Include="..\AuraCast.Core\AuraCast.Core.csproj" />
+    <ProjectReference Include="..\AuraCast.Media\AuraCast.Media.csproj" />
+  </ItemGroup>
+</Project>

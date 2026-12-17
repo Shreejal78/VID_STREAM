@@ -1,11 +1,16 @@
-<div align="center">
+# AuraCast — Android-to-Windows Screen Mirroring, Audio & Remote Control Suite
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+AuraCast is a local-network-first Android-to-Windows screen mirroring, playback audio streaming, and authorized remote control suite.
 
-  <h1>Built with AI Studio</h2>
+## Components
+- **Android App (`/app`)**: Kotlin + Jetpack Compose + MediaProjection + AudioPlaybackCapture + MediaCodec (H.264/VP8/VP9 & Opus) + WebRTC (`stream-webrtc-android`) + AccessibilityService remote input + Room/DataStore/Android Keystore vault.
+- **Windows Desktop App (`/windows`)**: C# / .NET 10 WPF MVVM modular solution (`AuraCast.Desktop`, `AuraCast.Core`, `AuraCast.Transport`, `AuraCast.Media`, `AuraCast.Audio`, `AuraCast.Control`, `AuraCast.Models`, `AuraCast.Tests`).
+- **Shared Protocol (`/shared/protocol/auracast-protocol-v1.json`)**: Unified signaling, cryptographic pairing, telemetry, and remote control schema.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Quick Build Commands
+- **Android unit/Robolectric tests & debug APK**:
+  `./gradlew :app:testDebugUnitTest :app:assembleDebug`
+- **Windows build, xUnit tests & self-contained portable publish** (run on Windows 10/11 with .NET 10 SDK):
+  `powershell -ExecutionPolicy Bypass -File scripts/build-windows.ps1`
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+See `/docs/INSTALL.md`, `/docs/ARCHITECTURE.md`, `/docs/FEATURE_STATUS.md`, `/docs/KNOWN_LIMITATIONS.md`, `/docs/TROUBLESHOOTING.md`, and `/docs/MANUAL_E2E_TESTING.md`.

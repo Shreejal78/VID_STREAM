@@ -1,0 +1,6 @@
+{
+  "name": "AuraCast",
+  "description": "Android-to-Windows real-time screen mirroring, audio streaming, and remote control suite over Wi-Fi and USB.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

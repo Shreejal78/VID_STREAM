@@ -1,0 +1,53 @@
+{
+  "protocol": "auracast-v1",
+  "defaultPort": 48290,
+  "usbTunnelPort": 48291,
+  "mdnsServiceType": "_auracast._tcp.",
+  "qrUriScheme": "auracast://pair",
+  "dataChannelLabel": "auracast-control",
+  "authentication": {
+    "algorithm": "HMAC-SHA256",
+    "nonceBytes": 32,
+    "flow": [
+      "Server -> Client: AUTH_CHALLENGE { serverId, serverName, nonce, protocolVersion }",
+      "Client -> Server: AUTH_RESPONSE { deviceId, deviceName, clientNonce, hmacProof }",
+      "Server -> Client: AUTH_VERIFIED { accepted, sessionToken, reason? }"
+    ],
+    "note": "No SDP offer, ICE candidate, or remote input command is accepted until AUTH_VERIFIED with accepted=true."
+  },
+  "signalingMessages": [
+    "AUTH_CHALLENGE",
+    "AUTH_RESPONSE",
+    "AUTH_VERIFIED",
+    "STREAM_CONFIG",
+    "SDP_OFFER",
+    "SDP_ANSWER",
+    "ICE_CANDIDATE",
+    "AUDIO_STATUS",
+    "TELEMETRY",
+    "PAUSE_RESUME",
+    "PING",
+    "PONG",
+    "DISCONNECT",
+    "ERROR"
+  ],
+  "controlCommands": [
+    "TAP",
+    "LONG_PRESS",
+    "DRAG",
+    "SCROLL",
+    "NAV_BACK",
+    "NAV_HOME",
+    "NAV_RECENTS",
+    "TEXT_INPUT",
+    "KEY_EVENT",
+    "CLIPBOARD_SYNC",
+    "ROTATE_LOCK"
+  ],
+  "qualityPresets": [
+    { "id": "BATTERY_SAVER", "width": 1280, "height": 720, "fps": 30, "bitrateKbps": 2500 },
+    { "id": "BALANCED", "width": 1920, "height": 1080, "fps": 30, "bitrateKbps": 6000 },
+    { "id": "SMOOTH", "width": 1920, "height": 1080, "fps": 60, "bitrateKbps": 9000 },
+    { "id": "QUALITY", "width": 2560, "height": 1440, "fps": 60, "bitrateKbps": 15000 }
+  ]
+}

@@ -1,0 +1,6 @@
+# Known Limitations & Platform Constraints
+
+1. **Per-App Audio Capture Restrictions**: Android enforces `android:allowAudioPlaybackCapture="false"` and `ALLOW_CAPTURE_BY_NONE` at the OS mixer level. AuraCast detects sustained digital silence and informs the user honestly instead of claiming universal audio capture.
+2. **Remote Input Scope**: Standard Android apps cannot inject raw kernel input events without root/ADB. AuraCast uses `AccessibilityService.dispatchGesture()` for normal deployment (requiring explicit user activation) and documents ADB for developer mode. Secure windows (`FLAG_SECURE` / banking / lock screen / system permission prompts) block Accessibility injection and black out MediaProjection frames by Android security policy.
+3. **Android OS Minimums**: `AudioPlaybackCapture` requires Android 10 (API 29+); Android 14+ requires explicit `MediaProjection` re-consent per session and auto-stops on screen lock.
+4. **Build Environment Scope**: This workspace runs inside a Linux Android build container without the Windows `.NET 10` SDK / WPF toolchain. Therefore, the Android app and Robolectric/JVM unit tests are compiled and verified directly here, whereas `windows/AuraCast.sln` must be compiled and packaged on Windows.

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>AuraCast</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="QRCoder" Version="1.6.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AuraCast.Models\AuraCast.Models.csproj" />
+    <ProjectReference Include="..\AuraCast.Core\AuraCast.Core.csproj" />
+    <ProjectReference Include="..\AuraCast.Transport\AuraCast.Transport.csproj" />
+    <ProjectReference Include="..\AuraCast.Audio\AuraCast.Audio.csproj" />
+    <ProjectReference Include="..\AuraCast.Media\AuraCast.Media.csproj" />
+    <ProjectReference Include="..\AuraCast.Control\AuraCast.Control.csproj" />
+  </ItemGroup>
+</Project>

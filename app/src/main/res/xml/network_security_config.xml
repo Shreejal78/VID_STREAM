@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Local LAN and loopback WebSocket signaling use cryptographic HMAC-SHA256 challenge-response;
+         all WebRTC media and control DataChannels are encrypted via DTLS-SRTP/SCTP. -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
